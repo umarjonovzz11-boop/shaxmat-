@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxmat & Shashka Arena</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Alohida CSS fayli -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col">
+
+    <!-- Yuqori Navigatsiya -->
+    <header class="w-full px-4 py-3 border-b border-white/10 bg-slate-950/60 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="showMenu()">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-lg">♛</div>
+            <div>
+                <h1 id="headerTitle" class="text-sm sm:text-lg font-extrabold leading-tight tracking-tight">Shaxmat & Shashka Arena</h1>
+                <p id="headerSubtitle" class="text-[11px] text-slate-400">1–10 Level Bot • Do'st bilan 1v1</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="flex items-center bg-white/10 rounded-xl p-0.5 border border-white/10" role="group" aria-label="Language">
+                <button type="button" onclick="setLanguage('uz')" data-lang="uz" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">UZ</button>
+                <button type="button" onclick="setLanguage('ru')" data-lang="ru" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">RU</button>
+                <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">EN</button>
+            </div>
+            <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Dark / Light Mode">
+                <span id="themeIcon">🌙</span>
+                <span class="hidden sm:inline" id="themeLabel">Dark</span>
+            </button>
+            <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Ovozni yoqish/o'chirish">
+                <span id="soundIcon">🔊</span>
+                <span class="hidden sm:inline" id="soundLabel">Ovoz</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BOSH MENYU -->
+    <main id="menuScreen" class="flex-1 flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 modal-pop">
+            <div class="flex justify-center mb-4">
+                <div class="flex items-center bg-slate-900/80 rounded-xl p-1 border border-white/10">
+                    <button type="button" onclick="setLanguage('uz')" data-lang="uz" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition">UZ</button>
+                    <button type="button" onclick="setLanguage('ru')" data-lang="ru" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition">RU</button>
+                    <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition">EN</button>
+                </div>
+            </div>
+            <div class="text-center mb-6">
+                <h2 id="menuTitle" class="text-2xl sm:text-3xl font-extrabold mb-1.5 bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400 bg-clip-text text-transparent">
+                    Shaxmat & Shashka Arena
+                </h2>
+                <p id="menuSubtitle" class="text-sm text-slate-400">O'yin turini, rejimni va qiyinchilik darajasini tanlang</p>
+            </div>
+
+            <!-- 1. O'yin turi -->
+            <div class="mb-5">
+                <label id="lblGameType" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. O'yin turi</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btnGameChess" onclick="selectGameType('chess')" class="p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/20 flex flex-col items-center gap-1.5 transition hover:scale-[1.02]">
+                        <span class="text-4xl leading-none">♞</span>
+                        <span id="txtGameChess" class="font-bold text-sm sm:text-base">Shaxmat</span>
+                    </button>
+                    <button type="button" id="btnGameCheckers" onclick="selectGameType('checkers')" class="p-4 rounded-2xl border-2 border-white/10 bg-white/5 flex flex-col items-center gap-1.5 transition hover:scale-[1.02]">
+                        <span class="text-4xl leading-none">⛀</span>
+                        <span id="txtGameCheckers" class="font-bold text-sm sm:text-base">Shashka</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Rejim -->
+            <div class="mb-5">
+                <label id="lblGameMode" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">2. O'yin rejimi</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btnModeBot" onclick="selectMode('bot')" class="p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-500/20 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <span>🤖</span> <span id="txtModeBot">Bot bilan</span>
+                    </button>
+                    <button type="button" id="btnModeFriend" onclick="selectMode('friend')" class="p-3.5 rounded-2xl border-2 border-white/10 bg-white/5 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <span>👥</span> <span id="txtModeFriend">Do'st bilan (1v1)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3A. Bot qiyinchiligi (1-10) -->
+            <div id="botSettingsPanel" class="mb-6 p-4 rounded-2xl bg-slate-900/70 border border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                    <label id="lblBotLevel" for="botLevelSlider" class="text-xs font-bold uppercase tracking-wider text-slate-400">Bot darajasi</label>
+                    <span id="botLevelBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                        Level 5 — O'rtacha
+                    </span>
+                </div>
+                <input id="botLevelSlider" type="range" min="1" max="10" value="5" oninput="updateBotLevelUI(this.value)" class="w-full cursor-pointer mb-2">
+                <div class="flex justify-between text-[11px] text-slate-400">
+                    <span id="lblLvlMin">1 (Eng oson)</span>
+                    <span id="lblLvlMid">5 (O'rtacha)</span>
+                    <span id="lblLvlMax">10 (Master)</span>
+                </div>
+            </div>
+
+            <!-- 3B. Do'st bilan (Xona kodi) -->
+            <div id="friendSettingsPanel" class="hidden mb-6 p-4 rounded-2xl bg-slate-900/70 border border-white/10">
+                <label id="lblRoomCode" for="roomCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Xona kodi (Room ID)</label>
+                <div class="flex gap-2 mb-2">
+                    <input id="roomCodeInput" type="text" placeholder="Masalan: 777 yoki ali-vali" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm font-semibold focus:outline-none focus:border-amber-400">
+                    <button type="button" onclick="generateRandomRoom()" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition" title="Tasodifiy kod">🎲</button>
+                </div>
+                <p id="lblRoomHelp" class="text-[11px] text-slate-400 leading-relaxed">
+                    Bir xil kod kiritib ikkita oyna/tabda real-vaqtda (BroadcastChannel) yoki bitta qurilmada navbatma-navbat 1v1 o'ynashingiz mumkin.
+                </p>
+            </div>
+
+            <!-- Boshlash tugmasi -->
+            <button id="btnStartGame" type="button" onclick="startGame()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-base shadow-lg shadow-amber-500/25 transition transform hover:scale-[1.01] active:scale-[0.99]">
+                O'yinni boshlash
+            </button>
+        </div>
+    </main>
+
+    <!-- O'YIN EKRANI -->
+    <main id="gameScreen" class="hidden flex-1 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-5 p-3 sm:p-5 max-w-7xl mx-auto w-full">
+        <!-- Chap/Asosiy: Taxta (Kattaroq va qimirlamaydigan) -->
+        <div class="w-full max-w-[680px] flex flex-col gap-2.5">
+            <!-- Yuqori o'yinchi paneli (Qora) -->
+            <div class="glass-card rounded-2xl px-4 py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-slate-900 border border-white/20 flex items-center justify-center text-base">♚</div>
+                    <div>
+                        <p id="blackPlayerName" class="text-sm font-bold leading-tight">Bot (Level 5)</p>
+                        <div id="capturedByBlack" class="text-xs text-slate-300 min-h-[16px] flex flex-wrap gap-0.5"></div>
+                    </div>
+                </div>
+                <div id="blackTurnIndicator" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                    Navbat
+                </div>
+            </div>
+
+            <!-- Bot o'ylamoqda indikatori (Balandligi qat'iy, doska sakramasligi uchun) -->
+            <div class="h-9 flex items-center justify-center">
+                <div id="botThinkingBanner" class="hidden w-full h-full rounded-xl bg-indigo-500/20 border border-indigo-400/40 px-4 flex items-center justify-center gap-2.5 text-sm font-semibold text-indigo-200">
+                    <span class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-indigo-300 dot-1"></span>
+                        <span class="w-2 h-2 rounded-full bg-indigo-300 dot-2"></span>
+                        <span class="w-2 h-2 rounded-full bg-indigo-300 dot-3"></span>
+                    </span>
+                    <span id="botThinkingText">Bot o'ylamoqda...</span>
+                </div>
+            </div>
+
+            <!-- Taxta ramkasi -->
+            <div class="board-frame rounded-2xl p-2 sm:p-3 w-full">
+                <div id="board" class="board-grid"></div>
+            </div>
+
+            <!-- Pastki o'yinchi paneli (Oq) -->
+            <div class="glass-card rounded-2xl px-4 py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-900 border border-white flex items-center justify-center text-base font-bold">♔</div>
+                    <div>
+                        <p id="whitePlayerName" class="text-sm font-bold leading-tight">Siz (Oq)</p>
+                        <div id="capturedByWhite" class="text-xs text-slate-300 min-h-[16px] flex flex-wrap gap-0.5"></div>
+                    </div>
+                </div>
+                <div id="whiteTurnIndicator" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                    Sizning navbatingiz
+                </div>
+            </div>
+        </div>
+
+        <!-- O'ng panel: Holat va boshqaruv tugmalari -->
+        <aside class="w-full max-w-[560px] lg:w-72 flex flex-col gap-3">
+            <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                    <span id="gameTypeBadge" class="text-sm font-extrabold text-amber-300">♞ Shaxmat</span>
+                    <span id="roomBadge" class="hidden px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-bold"></span>
+                </div>
+                <div>
+                    <p id="lblStatusHeading" class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1">Holat</p>
+                    <p id="statusMessage" class="text-sm font-semibold text-slate-100">O'yin boshlandi. Oqlar yuradi.</p>
+                </div>
+                <div id="checkersRuleHint" class="hidden text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-400/25 rounded-xl p-2.5">
+                    💡 <strong>Ruscha shashka:</strong> Urish majburiy! Oddiy tosh orqaga ham ura oladi, damka uzoqdan yuradi va uradi.
+                </div>
+                <div class="grid grid-cols-1 gap-2 pt-1">
+                    <button id="btnUndo" onclick="undoMove()" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold transition flex items-center justify-center gap-2">
+                        ↩️ Yurishni bekor qilish
+                    </button>
+                    <button id="btnRestart" onclick="restartGame()" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 text-sm font-bold transition flex items-center justify-center gap-2">
+                        🔄 Qayta boshlash
+                    </button>
+                    <button id="btnBackMenu" onclick="showMenu()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-sm font-bold transition flex items-center justify-center gap-2">
+                        🏠 Menyuga qaytish
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Promotion (Piyodani almashtirish) Modali -->
+    <div id="promotionModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-6 max-w-xs w-full text-center modal-pop">
+            <h3 id="promoTitle" class="text-lg font-extrabold mb-1">Dona tanlang</h3>
+            <p id="promoDesc" class="text-xs text-slate-400 mb-4">Piyoda oxirgi qatorga yetdi</p>
+            <div id="promotionChoices" class="grid grid-cols-4 gap-2"></div>
+        </div>
+    </div>
+
+    <!-- O'yin tugadi Modali -->
+    <div id="gameOverModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-6 max-w-sm w-full text-center modal-pop">
+            <div id="gameOverIcon" class="text-5xl mb-2">🏆</div>
+            <h3 id="gameOverTitle" class="text-2xl font-extrabold mb-1">O'yin tugadi!</h3>
+            <p id="gameOverDesc" class="text-sm text-slate-300 mb-5"></p>
+            <div class="flex gap-2">
+                <button id="btnPlayAgain" onclick="closeGameOver(); restartGame();" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">Qayta o'ynash</button>
+                <button id="btnGameOverMenu" onclick="closeGameOver(); showMenu();" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm transition">Menyu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alohida JavaScript fayli -->
+    <script src="script.js"></script>
+</body>
+</html>
